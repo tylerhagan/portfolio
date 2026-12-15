@@ -10,8 +10,19 @@ export const cvData = {
   website: 'https://tylerhagan.co.uk',
   linkedin: 'https://www.linkedin.com/in/tylerhagan/',
 
-  profile:
-    'Senior product designer who builds what he designs. I take high-trust, high-ticket consumer and sales products from research to shipped product, with the engineering depth to prototype and build them myself. My work has lifted sales conversion by 42%, cut team ship times by 20% and raised critical field data entry from 38% to 97%. I’m most effective in small, fast-moving teams, owning product, brand and design systems end to end.',
+  // The profile's first sentence can be swapped per application: /cv?lead=systems
+  // (or the PDF generator's lead argument) picks one of these; anything else gets default.
+  profileLeads: {
+    default: 'Senior product designer with an engineering background.',
+    systems:
+      'Product designer and former lead developer who designs complex products end to end and builds the systems and processes that let teams ship coherent work at scale.',
+    consumer:
+      'Senior product designer focused on high-trust consumer and sales products, from research to shipped product.',
+    engineer:
+      'Product designer with years of front-end engineering behind me, comfortable working from canvas to code.'
+  },
+  profileBody:
+    'I own products end to end, from discovery workshops and research to shipped product, and build the design systems that let teams ship coherent work quickly. My work has lifted sales conversion by 42%, cut team ship times by 20% and raised critical field data entry from 38% to 97%. I’ve been a founding designer twice and do my best work in small, fast-moving teams.',
 
   experience: [
     {
@@ -135,7 +146,7 @@ export const cvData = {
 
   languages: [
     { language: 'English', level: 'Native' },
-    { language: 'German', level: 'B2' }
+    { language: 'German', level: 'B1, stronger in writing' }
   ],
 
   praise: {
@@ -146,7 +157,11 @@ export const cvData = {
 };
 
 // schema.org JSON-LD for AI/ATS readers, assembled from the same data.
-export const cvJsonLd = () => ({
+// Full profile with the lead sentence chosen for an application (see profileLeads).
+export const cvProfile = (lead) =>
+  `${cvData.profileLeads[lead] ?? cvData.profileLeads.default} ${cvData.profileBody}`;
+
+export const cvJsonLd = (lead) => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: cvData.name,
@@ -154,7 +169,7 @@ export const cvJsonLd = () => ({
   address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
   url: cvData.website,
   sameAs: [cvData.linkedin],
-  description: cvData.profile,
+  description: cvProfile(lead),
   // Only claim a current employer while the latest role is ongoing
   ...(cvData.experience[0].end === 'Present' && {
     worksFor: { '@type': 'Organization', name: cvData.experience[0].company }
