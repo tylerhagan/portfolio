@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { cvData, cvJsonLd } from '../utils/cvData';
+import { cvData, cvJsonLd, cvProfile } from '../utils/cvData';
 import { useContact } from '../utils/ContactContext';
 import './CVPage.css';
 
@@ -26,17 +26,21 @@ const CVPage = () => {
 
   // Injected by scripts/generate-cv-pdf.mjs so the address never ships in the bundle
   const [email, setEmail] = useState(null);
+  // Optional ?lead= picks the profile's first sentence per application (see profileLeads)
+  const [lead, setLead] = useState(null);
   useEffect(() => {
-    setEmail(new URLSearchParams(window.location.search).get('email'));
+    const params = new URLSearchParams(window.location.search);
+    setEmail(params.get('email'));
+    setLead(params.get('lead'));
   }, []);
 
   useEffect(() => {
     const script = document.createElement('script');
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(cvJsonLd());
+    script.textContent = JSON.stringify(cvJsonLd(lead));
     document.head.appendChild(script);
     return () => document.head.removeChild(script);
-  }, []);
+  }, [lead]);
 
   return (
     <article className="cv-page">
@@ -72,7 +76,7 @@ const CVPage = () => {
 
         <section className="cv-section" aria-label="Profile">
           <h2>Profile</h2>
-          <p className="cv-profile">{cvData.profile}</p>
+          <p className="cv-profile">{cvProfile(lead)}</p>
         </section>
 
         <section className="cv-section cv-section-experience" aria-label="Experience">
