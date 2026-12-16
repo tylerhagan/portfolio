@@ -10,14 +10,14 @@
 ## Pages
 
 - [Work](https://tylerhagan.co.uk/): index of case studies.
+  - [Offer Tool](https://tylerhagan.co.uk/work/offer-tool): multi-national
+    sales tool (72% faster offer creation, 42% higher conversion).
   - [Onward](https://tylerhagan.co.uk/work/onward): self-initiated concept
     and working prototype for an AI agent that prepares hospital discharge
     referrals while the coordinator decides.
   - [One Foundation, Three Products](https://tylerhagan.co.uk/work/enpal-product-work):
     the Enpal design family and the customer portal, marketing site and
     back-office tool built on it (ship times −20%, kick-off times −50%).
-  - [Offer Tool](https://tylerhagan.co.uk/work/offer-tool): multi-national
-    sales tool (72% faster offer creation, 42% higher conversion).
   - [Field Service App](https://tylerhagan.co.uk/work/field-service): critical
     data entry raised from 38% to 97%.
   - [Solar Design Studio](https://tylerhagan.co.uk/work/solar-designer): v2
