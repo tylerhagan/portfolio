@@ -4,7 +4,7 @@ export const projectsData = {
     subtitle: 'a self-initiated concept for an AI agent that prepares hospital discharge referrals',
     summary: 'A working concept for an AI agent that prepares hospital discharge referrals so the coordinator can decide: every value linked to its source, every uncertainty explained in plain words, and nothing sent or booked without a person.',
     year: '2026',
-    status: 'Self-initiated concept · live prototype',
+    status: 'Live prototype',
     role: 'Sole designer and builder',
     timeline: 'December 2026',
     tools: ['React', 'TypeScript', 'TanStack Router', 'TanStack Query', 'Tailwind', 'Vitest', 'Playwright'],
@@ -17,7 +17,10 @@ export const projectsData = {
       { url: 'https://github.com/tylerhagan/Onward', label: 'Code' }
     ],
     heroImage: { src: '/img/onward/01-overview.webp', alt: 'Onward overview: a large 3 counts the patients who need the coordinator, each with a reason, above the discharge queue, the places confirmed by discharge day and the agent log' },
-    brief: `Discharge coordinators turn long, inconsistent discharge letters into aftercare referrals under time pressure. An AI agent can do most of the reading, but in healthcare a confident mistake costs more than a slow answer, and an agent that hides its reasoning won't be trusted. Onward is a working concept where the agent prepares and the coordinator decides. It extracts the letter field by field, links every value to its source, explains every uncertainty in plain words, notices a placement gap on its own and replans when an offer falls through. It never sends patient data, books a place or changes a discharge date without a person. To try it, open it on a desktop: start with Wagner, simulate the withdrawn offer, then decide Muster's three fields and send. Turn on Design notes in the header to see the reasoning behind each screen. All data is fictional.`,
+    brief: [
+      `Discharge coordinators turn long, inconsistent discharge letters into aftercare referrals under time pressure. An AI agent can do most of the reading, but in healthcare a confident mistake costs more than a slow answer, and an agent that hides its reasoning won't be trusted. Onward is a working concept where the agent prepares and the coordinator decides. It extracts the letter field by field, links every value to its source, explains every uncertainty in plain words, notices a placement gap on its own and replans when an offer falls through. It never sends patient data, books a place or changes a discharge date without a person.`,
+      `To try it, open it on a desktop: start with Wagner, simulate the withdrawn offer, then decide Muster's three fields and send. Turn on Design notes in the header to see the reasoning behind each screen. All data is fictional.`
+    ],
     sections: [
       {
         title: 'The problem',
@@ -162,7 +165,7 @@ export const projectsData = {
           `Onward is a working app, not a click-through. Craft is judged by what people actually use, so I built it to production habits. I work with AI tools daily in my own process, here for building and reviewing, and alongside canvas exploration and critique.`
         ],
         bullets: [
-          `A familiar stack. React and TypeScript as a client-side app, TanStack Router and Query, Tailwind with design tokens taken straight from the canvas. Chosen to match a typical modern HealthTech frontend stack.`,
+          `A familiar stack. React and TypeScript as a client-side app, TanStack Router and Query, Tailwind with design tokens taken straight from the canvas. A typical modern HealthTech frontend stack, so it would slot into a real team.`,
           `A system, not a set of screens. A patterns page shows the tokens (four tones plus neutral, radius, a type scale from hero to caption) and the real components, each with when to use it and when not to. The screens use the same tokens, so the page can't drift from the product.`,
           `Rules in code, not just in pictures. Urgency, "an offer is not a place", the send gate and the agent's permission levels are functions with tests. The UI can't send while a field is open, and the agent can't take a step above its level.`,
           `Keyboard first and accessible. Real buttons and links, managed focus, decisions announced to screen readers, and automated accessibility checks on every screen.`,

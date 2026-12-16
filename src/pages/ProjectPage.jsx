@@ -310,7 +310,8 @@ const ProjectPage = ({ projectId, onNavigate }) => {
           <>
             <div className="project-section">
               <h2>Overview</h2>
-              <p>{project.brief}</p>
+              {/* brief is one paragraph, or a list of them */}
+              {[].concat(project.brief).map((p, i) => <p key={i}>{p}</p>)}
               {project.demo && (
                 <a href={project.demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                   {project.demo.label} ↗
