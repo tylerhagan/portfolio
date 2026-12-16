@@ -10,6 +10,9 @@
 ## Pages
 
 - [Work](https://tylerhagan.co.uk/): index of case studies.
+  - [Onward](https://tylerhagan.co.uk/work/onward): self-initiated concept
+    and working prototype for an AI agent that prepares hospital discharge
+    referrals while the coordinator decides.
   - [One Foundation, Three Products](https://tylerhagan.co.uk/work/enpal-product-work):
     the Enpal design family and the customer portal, marketing site and
     back-office tool built on it (ship times −20%, kick-off times −50%).

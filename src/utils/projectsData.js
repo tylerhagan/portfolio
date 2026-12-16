@@ -1,4 +1,190 @@
 export const projectsData = {
+  'onward': {
+    title: 'Onward',
+    subtitle: 'a self-initiated concept for an AI agent that prepares hospital discharge referrals',
+    summary: 'A working concept for an AI agent that prepares hospital discharge referrals so the coordinator can decide: every value linked to its source, every uncertainty explained in plain words, and nothing sent or booked without a person.',
+    year: '2026',
+    status: 'Self-initiated concept · live prototype',
+    role: 'Sole designer and builder',
+    timeline: 'December 2026',
+    tools: ['React', 'TypeScript', 'TanStack Router', 'TanStack Query', 'Tailwind', 'Vitest', 'Playwright'],
+    company: 'Self-initiated concept',
+    platform: 'Desktop web app',
+    scope: 'Problem framing, agent behaviour, UX, UI, design system, front-end build',
+    outcomeTitle: 'Designing an agent that prepares, so people can decide',
+    links: [
+      { url: 'https://onward.tylerhagan.co.uk', label: 'Try the prototype' },
+      { url: 'https://github.com/tylerhagan/Onward', label: 'Code' }
+    ],
+    heroImage: { src: '/img/onward/01-overview.webp', alt: 'Onward overview: a large 3 counts the patients who need the coordinator, each with a reason, above the discharge queue, the places confirmed by discharge day and the agent log' },
+    brief: `Discharge coordinators turn long, inconsistent discharge letters into aftercare referrals under time pressure. An AI agent can do most of the reading, but in healthcare a confident mistake costs more than a slow answer, and an agent that hides its reasoning won't be trusted. Onward is a working concept where the agent prepares and the coordinator decides. It extracts the letter field by field, links every value to its source, explains every uncertainty in plain words, notices a placement gap on its own and replans when an offer falls through. It never sends patient data, books a place or changes a discharge date without a person. To try it, open it on a desktop: start with Wagner, simulate the withdrawn offer, then decide Muster's three fields and send. Turn on Design notes in the header to see the reasoning behind each screen. All data is fictional.`,
+    sections: [
+      {
+        title: 'The problem',
+        paragraphs: [
+          `When a patient leaves hospital, someone has to find them the right aftercare: a rehab clinic, a nursing home, home care. That starts with the discharge letter, a few pages written by several people over several days, often in a hurry. Dates get updated in one place and not another. A physio note contradicts the ward note. Equipment needs are simply missing. Sometimes a page is a faint fax.`,
+          `The coordinator reads all of it, extracts what providers need, finds providers who can take the patient on the right day, and chases replies, for a dozen patients at once.`,
+          `An agent can do most of the reading and searching. The design question is everything around it: how the coordinator knows what to check, why the agent believes what it believes, what it may do on its own, and what happens when it's wrong or the world changes.`
+        ]
+      },
+      {
+        title: 'Principles',
+        paragraphs: [
+          `Five rules shaped every screen. They're written into the code as well as the design, so the prototype can't quietly break them.`
+        ],
+        bullets: [
+          `The agent proposes, people decide. It extracts, searches, ranks and drafts. Sending patient data, accepting an offer or widening a search always needs the coordinator. Clinical and legal decisions, such as changing a discharge date, never move to the agent.`,
+          `Reasons, not scores. No confidence percentages. A field is confident, needs a check, missing or on hold, and every non-confident field says why in plain words. When it can, the agent suggests an answer and explains it: "Suggested 22.12. A later note on page 3 records a new plan agreed with the daughter."`,
+          `Evidence for everything. Every value links to the exact passage it came from, and the source follows whatever field you're on.`,
+          `An offer is not a place. A rehab offer that starts two days after discharge is a risk, not a solution. Urgency is ranked by risk to the discharge first, then by date.`,
+          `A failure never fails the whole case. An unreadable page puts only the fields that depend on it on hold. Everything else stays reviewable.`
+        ],
+        images: [
+          { src: '/img/onward/11-design-notes.webp', alt: 'The timeline with Design notes switched on: numbered markers on the screen, and note 1 open, titled An offer is not a place, explaining why offers are drawn as dashed circles', caption: 'With Design notes on, each screen explains its own choices. Here, why an offer is drawn dashed.' }
+        ]
+      },
+      {
+        title: "Overview: what needs you, and why it's first",
+        paragraphs: [
+          `A big number says how many patients need the coordinator, each with a reason. The order follows risk, so Wagner, who leaves Thursday with no place that covers discharge day, comes before a letter that has been waiting longer. "Start with Wagner" goes straight to his next action.`
+        ]
+      },
+      {
+        title: 'Timeline: who leaves when',
+        paragraphs: [
+          `Each patient is a bar from admission to planned discharge, with a line for now. An offer that starts after discharge appears as a dashed circle with a dashed red gap. The shape makes a risk visible that a table would hide.`
+        ],
+        images: [
+          { src: '/img/onward/02-timeline.webp', alt: 'Timeline of six patients across ten days. Wagner leaves on the 17th, but his only offer, a dashed circle on the 19th, is joined to discharge by a dashed red line marking a 2-day gap', caption: "Wagner's red gap: discharge on Thursday, the offer on Saturday." }
+        ]
+      },
+      {
+        title: 'Focus mode: one case, every choice on a key',
+        paragraphs: [
+          `For experienced coordinators working through a queue. Each open field shows the agent's suggestion and its reason, every option has a key, and the source passage follows the field you're on. "Approve and next" stays locked until every field is decided, and a deferred field still counts as open, because missing information doesn't mean nothing is needed.`
+        ],
+        images: [
+          { src: '/img/onward/03-focus.webp', alt: "Focus mode on H. Muster: the discharge date field suggests 22.12. with its reason and numbered options, while the source panel shows the passage from page 3 the suggestion is based on", caption: "H. Muster's discharge date: the suggestion, its reason and its source passage side by side." }
+        ]
+      },
+      {
+        title: 'Full review: the whole letter',
+        paragraphs: [
+          `For new or cautious users. Fields on the left, the letter on the right in both modes, with numbered passages linked both ways: click a passage to find its field, select a field to find its passage. Both modes share one state, so a decision made in either shows in both. Together, the two modes let people choose how much oversight they want.`
+        ],
+        images: [
+          { src: '/img/onward/04-review.webp', alt: 'Full review of H. Muster: fields needing a check on the left, and page 3 of the discharge letter on the right with passage 12 outlined as the source of the selected discharge date', caption: 'The selected field and its passage, numbered and linked both ways.' }
+        ]
+      },
+      {
+        title: "Failure: a page the agent can't read",
+        paragraphs: [
+          `Only the fields that depend on it go on hold. The coordinator can retry, upload a clearer copy or carry on without it, and the gap stays visible until it's resolved.`
+        ],
+        images: [
+          { src: '/img/onward/05-failure.webp', alt: "E. Schmidt's review: page 3 couldn't be read, with options to upload a clearer copy, retry or continue without it. Four fields are on hold, waiting on page 3, and the letter panel marks the page as an unreadable fax scan", caption: "E. Schmidt's page 3 is a faint fax: four fields wait, the other ten stay reviewable." }
+        ]
+      },
+      {
+        title: 'Final review: what you decided, and who receives it',
+        paragraphs: [
+          `The coordinator's three decisions next to what the agent suggested (accepted, changed or added), then the recipients. When the coordinator overrides a suggestion, one optional tap records why ("Ward told me", "Suggestion misread the letter"). The reason shows here and in the audit log, where the ward lead reviews patterns. It doesn't silently retrain the agent: people decide what it learns.`,
+          `Sending patient data to providers is a data-protection decision, so every provider is listed with distance, availability and why they match, each with a checkbox, alongside exactly what they'll see. A provider that can't admit by discharge day is left out by default, with the reason.`
+        ],
+        images: [
+          { src: '/img/onward/08-final-review.webp', alt: "Final review for H. Muster: a table of three decisions against the agent's suggestions, one accepted, one changed with the reason Ward told me, one added. On the right, three of four matching providers are ticked, with the fields they will see", caption: 'Three decisions against the suggestions, then exactly who receives what.' }
+        ]
+      },
+      {
+        title: 'Replanning: the agent acts, within limits',
+        paragraphs: [
+          `The agent notices Wagner's gap on its own, checks providers within the distance it's allowed to search, and ranks four options by: covers discharge day, then fewest moves, then distance. Each option says what it costs and exactly what it needs from the coordinator. When the offer is later withdrawn, it cancels its own drafts (nothing had been sent, so there's nothing to undo), re-checks and re-ranks in under a minute.`
+        ],
+        images: [
+          { src: '/img/onward/06-placement.webp', alt: "Wagner's placement: Wagner leaves Thursday and the only offer starts Saturday. The agent has ranked ways to close the gap, the first marked Suggested, and lists what it did and what it may do on this case", caption: 'Before: the agent has found the gap and ranked the ways to close it.' },
+          { src: '/img/onward/07-replanned.webp', alt: "After the offer is withdrawn: the drafts are struck through as no longer needed, two new options are ranked with Cardio-Reha Süd suggested, and the agent's log ends with Notified you. Sent nothing", caption: 'After "Simulate: offer withdrawn": drafts cancelled, options re-ranked.' }
+        ]
+      },
+      {
+        title: 'Permissions: what the agent may do',
+        paragraphs: [
+          `One page, three columns: on its own, asks you first, never. The rule of thumb is that the agent works alone only where a mistake is cheap to undo and no data leaves the hospital. Every agent action is logged against these levels, and the code refuses any step at the wrong level.`,
+          `Autonomy is earned, not assumed: a ward lead can move an action from "asks you first" to "on its own" once the log shows its drafts rarely need changing. The "never" column can't move.`
+        ],
+        images: [
+          { src: '/img/onward/09-permissions.webp', alt: 'What the agent may do: three columns listing actions it takes on its own, actions that ask you first, such as sending a referral, and actions it never takes, such as changing a discharge date', caption: 'On its own, asks you first, never.' }
+        ]
+      },
+      {
+        title: 'Process',
+        subsections: [
+          {
+            title: 'Exploring the look',
+            paragraphs: [
+              `I started from the review flow, then explored nine visual directions for the overview on a shared canvas: bento tiles, precision dark, ambient glass, editorial, light precision, warm clinical, and two structural ideas, the patient timeline and focus mode. Dark interfaces were ruled out for bright wards and shared screens. The final language blends soft rounded tiles with editorial type: big, tight headlines and numbers, calm small text, one bold blue moment per screen.`
+            ],
+            images: [
+              { src: '/img/onward/board-overview.webp', alt: 'Canvas board for the overview: the blue hero tile, agent status, places by discharge day and the discharge queue, with the agent log as a black tile', caption: 'The overview board. The black agent log later moved to the margin.' },
+              { src: '/img/onward/board-placement.webp', alt: "Canvas board for Wagner's placement: four ranked options to close the gap, with what the agent did and what it may do on this case", caption: "The board for Wagner's placement, before the build." }
+            ]
+          },
+          {
+            title: 'Status colour with one meaning each',
+            paragraphs: [
+              `Ink means it needs you, red means blocked or at risk, blue means the agent is working, green means done. I deliberately dropped amber: it reads as a generic warning rather than "your turn". Solid black is reserved for primary actions, so it never has three jobs.`
+            ]
+          },
+          {
+            title: 'Taking critique',
+            paragraphs: [
+              `I asked for an outside review halfway through and acted on most of it:`
+            ],
+            bullets: [
+              `Priority was wrong. The overview recommended a letter check over a patient leaving in two days without a place. Risk now ranks first, and every case says why it's where it is.`,
+              `Counts didn't add up across screens. They now come from one function, and a test checks them.`,
+              `"Approve" was enabled with decisions still open, and "Review and send" promised more than it did. Both are now locked with their reason, and the button is "Continue to final review".`,
+              `The agent only flagged problems. It now suggests answers with reasons, and missing fields can be deferred instead of dismissed.`,
+              `"14 matching providers" was a vague, risky number. It became an explicit recipient list.`,
+              `The biggest gap was the agent's own initiative, which led to the replanning and permissions screens.`
+            ]
+          },
+          {
+            title: 'Letting the build correct the design',
+            paragraphs: [
+              `Building it surfaced two contradictions in my own boards: the suggested option broke the ranking rule I had written, and one screen showed a provider the agent wasn't allowed to have searched for. I fixed the boards to match the code. From then on the boards owned layout and the code owned wording.`
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Built to ship',
+        paragraphs: [
+          `Onward is a working app, not a click-through. Craft is judged by what people actually use, so I built it to production habits. I work with AI tools daily in my own process, here for building and reviewing, and alongside canvas exploration and critique.`
+        ],
+        bullets: [
+          `A familiar stack. React and TypeScript as a client-side app, TanStack Router and Query, Tailwind with design tokens taken straight from the canvas. Chosen to match a typical modern HealthTech frontend stack.`,
+          `A system, not a set of screens. A patterns page shows the tokens (four tones plus neutral, radius, a type scale from hero to caption) and the real components, each with when to use it and when not to. The screens use the same tokens, so the page can't drift from the product.`,
+          `Rules in code, not just in pictures. Urgency, "an offer is not a place", the send gate and the agent's permission levels are functions with tests. The UI can't send while a field is open, and the agent can't take a step above its level.`,
+          `Keyboard first and accessible. Real buttons and links, managed focus, decisions announced to screen readers, and automated accessibility checks on every screen.`,
+          `Tested end to end. Unit tests for the rules and browser tests for the main flows: deciding a case by keyboard, sending to chosen providers, the withdrawal and replanning, retrying a failed page.`,
+          `Honest about what's mocked. The extraction isn't live AI. Letters, fields and provider replies are scripted example data behind a mock API with realistic delays, so loading, polling and failure states behave as they would against a real backend. The demo keeps your progress through a refresh, and "Reset demo" starts again.`
+        ],
+        images: [
+          { src: '/img/onward/10-patterns.webp', alt: 'The Patterns page: tokens on the left (four tones plus neutral, black for primary actions only, radius) and real components on the right, each with when to use it and when not to', caption: 'The patterns page: tokens and the real components, with when to use each.' }
+        ]
+      },
+      {
+        title: 'What I would do next',
+        bullets: [
+          `Put it in front of coordinators. Five sessions with discharge coordinators to test the two biggest assumptions: that reasons beat scores, and that the timeline view changes how they prioritise.`,
+          `Measure trust, not just speed. The override reasons are the start of this. Next is tracking how often suggestions are accepted, changed or deferred, and which reasons lead to changes. A rising accept rate is only good if errors don't rise with it.`,
+          `Let wards tune the agent. The ranking order and the search distance are ward-level settings in the design. The next step is making them editable, with the audit log showing who changed what.`,
+          `German first. The UI is in English for this concept, but the letters are German. A real version would be German-first, with clinical terms checked by the people who use them.`
+        ]
+      }
+    ]
+  },
+
   // ——— Enpal work, Mar–Sep 2026: the design family and the products built on it.
   // /work/design-family redirects here (vercel.json). ———
   'enpal-product-work': {

@@ -28,6 +28,16 @@ const CaseHeader = ({ project, projectId, onImageClick }) => {
           {project.outcomeTitle ? `${project.title}: ${project.subtitle}` : project.subtitle}
         </p>
 
+        {project.links && (
+          <div className="case-links">
+            {project.links.map((link) => (
+              <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        )}
+
         <dl className="case-spec">
           {spec.map(([label, value, size]) => (
             <div key={label} className={`case-spec-cell${size ? ` case-spec-${size}` : ''}`}>
@@ -72,9 +82,9 @@ const SectionBody = ({ block, onImageClick }) => (
           <div key={i} className="captioned-image">
             <img
               {...responsive(img.src, block.images.length > 1 ? SIZES.projectGrid : SIZES.projectFull)}
-              alt={img.caption}
+              alt={img.alt ?? img.caption}
               className={`${block.images.length > 1 ? 'project-image' : 'project-image-full'} clickable`}
-              onClick={() => onImageClick(img.src, img.caption)}
+              onClick={() => onImageClick(img.src, img.alt ?? img.caption)}
               loading="lazy"
             />
             <p className="image-caption">{img.caption}</p>
@@ -295,8 +305,8 @@ const ProjectPage = ({ projectId, onNavigate }) => {
           </>
         )}
 
-        {/* Sectioned case studies: Enpal product surfaces, EIGENAPP v2, Solar Design Studio v2 */}
-        {(projectId === 'enpal-product-work' || projectId === 'monitoring-app' || projectId === 'solar-designer') && (
+        {/* Sectioned case studies: Onward, Enpal product surfaces, EIGENAPP v2, Solar Design Studio v2 */}
+        {(projectId === 'onward' || projectId === 'enpal-product-work' || projectId === 'monitoring-app' || projectId === 'solar-designer') && (
           <>
             <div className="project-section">
               <h2>Overview</h2>

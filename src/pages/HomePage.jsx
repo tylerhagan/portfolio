@@ -75,6 +75,14 @@ const HomePage = ({ onNavigate }) => {
 
   const projects = [
     {
+      id: 'onward',
+      title: 'Onward',
+      year: '2026',
+      type: 'AI Agent Concept',
+      tags: ['Concept', 'AI Agent', 'React', 'TypeScript', 'Design System'],
+      image: '/img/onward/01-overview.webp'
+    },
+    {
       id: 'offer-tool',
       title: 'Offer Tool',
       year: '2025',
