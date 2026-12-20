@@ -182,6 +182,9 @@ export const projectsData = {
       },
       {
         title: 'What I would do next',
+        paragraphs: [
+          `The pattern underneath Onward isn't specific to healthcare. An agent that proposes with reasons, links every value to its source, and works within stated permissions fits any workflow where messy documents turn into decisions: contracts, customs declarations, insurance claims.`
+        ],
         bullets: [
           `Put it in front of coordinators. Five sessions with discharge coordinators to test the two biggest assumptions: that reasons beat scores, and that the timeline view changes how they prioritise.`,
           `Measure trust, not just speed. The override reasons are the start of this. Next is tracking how often suggestions are accepted, changed or deferred, and which reasons lead to changes. A rising accept rate is only good if errors don't rise with it.`,
