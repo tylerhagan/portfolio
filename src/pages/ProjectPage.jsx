@@ -308,6 +308,16 @@ const ProjectPage = ({ projectId, onNavigate }) => {
         {/* Sectioned case studies: Onward, Enpal product surfaces, EIGENAPP v2, Solar Design Studio v2 */}
         {(projectId === 'onward' || projectId === 'enpal-product-work' || projectId === 'monitoring-app' || projectId === 'solar-designer') && (
           <>
+            {/* Optional problem/outcome summary, same markup as the Field Service overview */}
+            {project.inShort && (
+              <div className="project-section">
+                <h2>In short</h2>
+                <h3>Problem</h3>
+                <p>{project.inShort.problem}</p>
+                <h3>Outcome</h3>
+                <p>{project.inShort.outcome}</p>
+              </div>
+            )}
             <div className="project-section">
               <h2>Overview</h2>
               {/* brief is one paragraph, or a list of them */}
