@@ -16,6 +16,10 @@ export const projectsData = {
       { url: 'https://onward.tylerhagan.co.uk', label: 'Try the prototype' },
       { url: 'https://github.com/tylerhagan/Onward', label: 'Code' }
     ],
+    inShort: {
+      problem: 'Discharge letters are long and inconsistent, and coordinators have to turn them into aftercare referrals under time pressure, often re-reading the whole letter to find one value.',
+      outcome: 'A working concept of an agent that drafts the referral, explains every value in plain language, links it to its source passage, and leaves every consequential decision to the coordinator.'
+    },
     heroImage: { src: '/img/onward/01-overview.webp', alt: 'Onward overview: a large 3 counts the patients who need the coordinator, each with a reason, above the discharge queue, the places confirmed by discharge day and the agent log' },
     brief: [
       `Discharge coordinators turn long, inconsistent discharge letters into aftercare referrals under time pressure. An AI agent can do most of the reading, but in healthcare a confident mistake costs more than a slow answer, and an agent that hides its reasoning won't be trusted. Onward is a working concept where the agent prepares and the coordinator decides. It extracts the letter field by field, links every value to its source, explains every uncertainty in plain words, notices a placement gap on its own and replans when an offer falls through. It never sends patient data, books a place or changes a discharge date without a person.`,
